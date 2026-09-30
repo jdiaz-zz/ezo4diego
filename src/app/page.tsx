@@ -15,12 +15,14 @@ import logoAirbnb from '@/images/logos/airbnb.svg'
 import logoFacebook from '@/images/logos/facebook.svg'
 import logoPlanetaria from '@/images/logos/planetaria.svg'
 import logoStarbucks from '@/images/logos/starbucks.svg'
-import image1 from '@/images/photos/image-1.jpg'
-import image2 from '@/images/photos/image-2.jpg'
-import image3 from '@/images/photos/image-3.jpg'
-import image4 from '@/images/photos/image-4.jpg'
-import image5 from '@/images/photos/image-6.jpg'
-import zelle from '@/images/photos/Zelle.jpg'
+import p1000002148 from '@/images/photos/1000002148.jpg'
+import p1000008066 from '@/images/photos/1000008066.jpg'
+import p1000010811 from '@/images/photos/1000010811.jpg'
+import p1000012202 from '@/images/photos/1000012202.jpg'
+import p1000014492 from '@/images/photos/1000014492.jpg'
+import p1000014495 from '@/images/photos/1000014495.jpg'
+import p1000017644 from '@/images/photos/1000017644.jpg'
+import p1000018039 from '@/images/photos/1000018039.jpg'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
 
@@ -305,28 +307,33 @@ function MemorialServices() {
   )
 }
 
-function Photos() {
-  let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
+
+function Photos2() {
+  const images = [
+    p1000002148,
+    p1000008066,
+    p1000010811,
+    p1000012202,
+    p1000014492,
+    p1000014495,
+    p1000017644,
+    p1000018039,
+  ]
 
   return (
     <div className="mt-16 sm:mt-20">
-      <div className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8">
-        {[image1, image2, image3, image4, image5].map((image, imageIndex) => (
+      <div className="mx-auto grid max-w-5xl grid-cols-4 gap-4 px-4 sm:gap-6">
+        {images.map((image, imageIndex) => (
           <div
-            key={image.src}
-            className={clsx(
-              'relative w-44 flex-none overflow-hidden rounded-xl bg-zinc-100 sm:w-72 sm:rounded-2xl dark:bg-zinc-800',
-              rotations[imageIndex % rotations.length],
-            )}
+            key={`${image.src}-${imageIndex}`}
+            className="relative aspect-9/10 overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800"
           >
-            <div className="aspect-9/10">
-              <Image
-                src={image}
-                alt=""
-                sizes="(min-width: 640px) 18rem, 11rem"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </div>
+            <Image
+              src={image}
+              alt=""
+              sizes="(min-width: 640px) 12rem, 20vw"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </div>
         ))}
       </div>
@@ -341,44 +348,50 @@ export default async function Home() {
     <>
       <Container className="mt-9">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            <i>In Loving Memory of Manuel Casas</i>
-          </h1>
+          <h3 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+            <i>Hello! I am Diego Casas, youngest son of Manuel “Ezo” Casas. </i>
+          </h3>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            Manuel was a beloved husband, father, son, brother, and friend. 
-            He touched the lives of everyone he met with his kindness, generosity, and infectious laughter. He will be deeply missed but fondly remembered by all who knew him.
+            As a supporter/contributor/friend, you must wonder what I am up to and what your money is going towards. I am here to answer those questions! Currently, I am attending Ball State University in Muncie, Indiana pursuing a bachelors in General and Vocal Music Education and have just begun my fifth semester (junior year) within this program. Some of the classes I am taking are choral methods and choral conducting. These classes advance my knowledge on how to plan choir rehearsals, run a choir program, conduct, and educate choir students at the highest level. Other classes include atonal music theory, music history, and piano which enhance my general music knowledge to allow me to be the best possible musician I can be. I am also currently a member of the BSU Chamber Choir, an advanced level choral ensemble with some of the best singers in our program. Alongside this, I am taking private voice lessons with Prof. Yoko Shimizaki-Kilburn.
           </p>
-          <div className="mt-6 flex gap-6">
-          </div>
+          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
+            Outside of my credited courses, I also do many outside activities. Right now, I am the music director of Note to Self A cappella (NTS) and the Secretary of BSU’s American Choral Directors Association (ACDA). NTS is a Tenor/Bass A capella group that sings a wide variety of music but mostly centers on R&B and pop. I lead all of our rehearsals, teach all of our music, and even arrange. This group focuses on creating a positive and safe space for singers of different backgrounds and skill levels to make music and simply have fun. ACDA is a student organization that focuses on the professional development of future choral directors and providing useful and new information to educators and singers who are eager to learn new things. Within this organization, I help plan these events as well as keep track of membership and communicate information to all members.
+          </p>
+          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
+            My goals with all of these classes and activities is to become the best musician and teacher I can possibly be. Since a young age, I have always loved and cared for music and musical activities, but after joining choir, the trajectory of my life was set. After the completion of my undergraduate degree, I want to teach at the high school level. However, I have set my sights on eventually receiving a Masters in Choral Conducting and a doctorate so that I can one day become the choral director of the collegiate level.
+          </p>
+          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
+            Thank you all for your kind generosity and I will continue to work hard to make my father proud!
+          </p>
+          <dl className="mt-6 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <div className="flex gap-2">
+              <dt className="font-medium text-zinc-800 dark:text-zinc-100">Me:</dt>
+              <dd>@diego.mf.casas25</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-medium text-zinc-800 dark:text-zinc-100">BSU School of Music:</dt>
+              <dd>@ballstatemusic</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-medium text-zinc-800 dark:text-zinc-100">BSU Choirs:</dt>
+              <dd>@ballstatechoirs</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-medium text-zinc-800 dark:text-zinc-100">Association of Collegiate A Capella:</dt>
+              <dd>@bsuaca</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-medium text-zinc-800 dark:text-zinc-100">Note to Self:</dt>
+              <dd>@bsunotetoself</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-medium text-zinc-800 dark:text-zinc-100">ACDA:</dt>
+              <dd>@bsuacda</dd>
+            </div>
+          </dl>
         </div>
       </Container>
-      <Photos />
-      <Container className="mt-24 md:mt-28">
-        <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          <div className="flex flex-col gap-4">
-            <p>
-              Please help fulfill Manuel's (Ezo's) promise to ensure his son, Diego, has the support he needs to pursue his education by contributing to his scholarship fund.
-            </p>
-            <p>
-              Your donation will provide Diego with educational opportunities and resources to achieve his dreams. Thank you for honoring Manuel's memory and helping secure a bright future for Diego.
-            </p>
-            <p>
-              To contribute, please send your donation to the following Zelle account: <strong>Ezo4Diego@gmail.com</strong>.
-              <Image src={zelle} alt="Zelle QR code for Ezo4Diego@gmail.com" 
-                sizes="(max-width: 640px) 18rem, 11rem"
-                className='w-sm' />
-            </p>
-            <p>
-              Your generosity will make a meaningful difference in Diego's life and help him reach his educational goals. Thank you for your support and for honoring Manuel's legacy.
-            </p>
-          </div>
-          <div className="space-y-10 lg:pl-16 xl:pl-24">
-            {/* <Newsletter /> */}
-            {/* <Resume /> */}
-            <MemorialServices />
-          </div>
-        </div>
-      </Container>
+      <Photos2 />
     </>
   )
 }
