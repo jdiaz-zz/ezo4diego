@@ -1,4 +1,4 @@
-import { type Metadata } from 'next'
+﻿import { type Metadata } from 'next'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
@@ -7,12 +7,11 @@ import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
   title: {
-    template: '%s - Manual Casas',
-    default:
-      'In Loving Memory - Honoring the life and legacy of Manuel Casas',
+    template: '%s | Ezo4Diego',
+    default: 'Ezo4Diego Scholarship Fund | In Memory of Manuel Casas',
   },
   description:
-    'A tribute to Manuel Casas, celebrating his life, achievements, and the memories he leaves behind.',
+    'Honoring Manuel Casas by supporting his son Diego through college.',
   alternates: {
     types: {
       'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
@@ -27,11 +26,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex h-full bg-zinc-50">
+      <body className="min-h-full">
         <Providers>
-          <div className="flex w-full">
-            <Layout>{children}</Layout>
-          </div>
+          <Layout>{children}</Layout>
         </Providers>
       </body>
     </html>

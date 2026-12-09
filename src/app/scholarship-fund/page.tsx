@@ -1,62 +1,89 @@
-import { type Metadata } from 'next'
+﻿import { type Metadata } from 'next'
+import Image from 'next/image'
 
+import { CopyDonationEmail } from '@/components/CopyDonationEmail'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import zelle from '@/images/photos/Zelle.jpg'
+
+const introduction =
+  'Manuel made a promise to help his youngest son, Diego, finish college. Family, friends, and neighbors created this fund to help keep that promise and, over time, support other young Latino students pursuing higher education.'
+const donationEmail = 'ezo4diego@gmail.com'
 
 export const metadata: Metadata = {
   title: 'The Ezo4Diego Scholarship Fund',
-  description: 'Education opens doors, builds futures, and creates lasting impact—not just for one person, but for entire families and communities. The Ezo4Diego Scholarship Fund was created with that spirit in mind: to support a promising student&apos;s journey through school while laying the foundation for something even greater.',
+  description: introduction,
 }
 
 export default function ScholarshipFund() {
   return (
-    <SimpleLayout
-      title="The Ezo4Diego Scholarship Fund"
-      intro="Education opens doors, builds futures, and creates lasting impact—not just for one person, but for entire families and communities. The Ezo4Diego Scholarship Fund was created with that spirit in mind: to support a promising student's journey through school while laying the foundation for something even greater."
-    >
-      <div className="prose prose-sm max-w-2xl">
-
-      <h3>About Diego</h3>
-      <p>
-        Diego is Manuel's youngest son and a hardworking sophomore at Ball State. Manuel made a promise to help Diego finish college, and together we're asking for a little help from friends, family, and the community to keep that promise.
-      </p>
-
-      <h3>What We Hope To Do</h3>
-      <p>
-        Our immediate goal is to make sure Diego can focus on his studies without financial worry. Beyond that, we want to create a small fund that can someday provide an annual scholarship to support other young Latino students pursuing higher education.
-      </p>
-
-      <h3>What We Need</h3>
-      <p>
-        To reach these goals, we estimate needing about $50,000–$60,000 in total. Roughly $22,000 is expected to cover Diego's remaining needs (not counting his federal aid) through graduation. Any remaining funds would be placed in an interest-bearing account so the interest can fund future scholarships.
-      </p>
-
-      <h3>Where We Are Now</h3>
-      <p>
-        Thanks to early generosity, we've raised $10,239.00 as of 03/28/2025. Every gift — big or small — brings us closer and means a lot to the family.
-      </p>
-
-      <h3>How You Can Help</h3>
-      <p>
-        If you'd like to support Diego and the scholarship fund, the easiest way is via Zelle. Your support helps keep a promise and opens doors for students who need a hand to get there.
-      </p>
-      <ul>
-        <li>Zelle Tag: Ezo4Diego</li>
-        <li>Zelle identifier: ezo4diego@gmail.com</li>
-      </ul>
-
-      <h3>Details</h3>
-      <ul>
-        <li>Ezo4Diego, LLC hosts the scholarship fund.</li>
-        <li>The scholarship account is with Bank of America.</li>
-        <li>Learn more: <a href="https://www.ezo4diego.org" className="text-blue-600">www.ezo4diego.org</a></li>
-      </ul>
-
-      <h3>A Personal Thank You</h3>
-      <p>
-        From the bottom of our hearts: thank you. Your generosity helps a student finish school and helps build a brighter future for others who follow.
-      </p>
+    <SimpleLayout title="The Ezo4Diego Scholarship Fund" intro={introduction}>
+      <div className="fund-layout">
+        <div className="site-prose fund-story">
+          <section>
+            <h2 className="site-heading">Helping Diego finish college</h2>
+            <p>
+              Diego studies General and Vocal Music Education at Ball State
+              University. The fund’s immediate goal is to cover his remaining
+              college expenses so he can focus on his studies.
+            </p>
+          </section>
+          <section>
+            <h2 className="site-heading">Supporting future students</h2>
+            <p>
+              The fund aims to raise $50,000–$60,000. About $22,000 was
+              estimated to cover Diego’s remaining needs through graduation
+              after federal aid. The plan is to place the remaining funds in an
+              interest-bearing account and use the interest to fund future
+              scholarships.
+            </p>
+          </section>
+          <div className="site-panel fund-raised">
+            <strong>$10,239</strong>
+            <span>
+              Raised as of <time dateTime="2025-03-28">March 28, 2025</time>
+            </span>
+          </div>
+          <section>
+            <h2 className="site-heading">About the fund</h2>
+            <p>
+              Ezo4Diego, LLC hosts this independent scholarship fund. The
+              scholarship account is with Bank of America.
+            </p>
+            <p>
+              Thank you for helping Diego finish school and for supporting the
+              students who may follow.
+            </p>
+          </section>
+        </div>
+        <section
+          className="site-panel give-panel"
+          id="give"
+          aria-labelledby="give-heading"
+          tabIndex={-1}
+        >
+          <h2 className="site-heading" id="give-heading">
+            Give with Zelle
+          </h2>
+          <p>Scan the QR code or enter the email address in Zelle.</p>
+          <Image
+            src={zelle}
+            className="give-qr"
+            width={190}
+            alt="Zelle QR code for the Ezo4Diego Scholarship Fund"
+          />
+          <dl className="give-details">
+            <div>
+              <dt>Zelle tag</dt>
+              <dd>Ezo4Diego</dd>
+            </div>
+            <div>
+              <dt>Zelle email</dt>
+              <dd>{donationEmail}</dd>
+            </div>
+          </dl>
+          <CopyDonationEmail email={donationEmail} />
+        </section>
       </div>
     </SimpleLayout>
-
   )
 }
