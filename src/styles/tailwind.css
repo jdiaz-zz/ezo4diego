@@ -113,19 +113,56 @@
 
 .site-mark {
   display: grid;
-  place-content: center;
-  grid-auto-flow: column;
-  align-items: baseline;
+  flex: none;
+  place-items: center;
   width: 2.6rem;
   height: 2.6rem;
-  border-radius: 50%;
-  background: var(--plum);
-  color: white;
-  font: 1.2rem var(--display);
+  color: var(--plum);
 }
 
-.site-mark span {
-  font-size: 0.8em;
+.site-mark-book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 1.9rem;
+  height: 1.35rem;
+}
+
+.site-mark-book::before,
+.site-mark-book::after {
+  content: '';
+  border: 2px solid currentColor;
+  background: var(--wash);
+  transform: skewY(var(--page-skew));
+}
+
+.site-mark-book::before {
+  --page-skew: 9deg;
+  border-right-width: 1px;
+  border-radius: 0.2rem 0.45rem 0 0.15rem;
+  transform-origin: right bottom;
+}
+
+.site-mark-book::after {
+  --page-skew: -9deg;
+  border-left-width: 1px;
+  border-radius: 0.45rem 0.2rem 0.15rem 0;
+  transform-origin: left bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .site-mark-book::before,
+  .site-header .site-mark-book::after {
+    animation: open-book-pages 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+@keyframes open-book-pages {
+  from {
+    transform: skewY(var(--page-skew)) scaleX(0.8);
+  }
+  to {
+    transform: skewY(var(--page-skew)) scaleX(1);
+  }
 }
 
 .site-header nav,
