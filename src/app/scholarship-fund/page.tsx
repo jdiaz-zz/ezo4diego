@@ -38,7 +38,7 @@ export default function ScholarshipFund() {
             </p>
           </section>
           <div className="site-panel fund-raised">
-            <strong>$10,239</strong>
+            <strong>$14,043</strong>
             <span>
               Raised as of <time dateTime="2025-03-28">March 28, 2025</time>
             </span>
